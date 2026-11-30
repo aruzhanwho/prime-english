@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime English — центр английского языка</title>
+<meta name="description" content="Prime English: курсы английского для детей и взрослых. ИИ определяет уровень, ежедневные слова в Telegram, быстрая проверка домашних заданий и отчёты о прогрессе. Пройдите бесплатный тест на уровень.">
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --ink: #1f2a37;
+    --muted: #5b6672;
+    --brand: #2f5bea;
+    --brand-dark: #2447bd;
+    --accent: #ffb84d;
+    --card: #ffffff;
+    --line: #e7e1d7;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1100px, 92%); margin: 0 auto; }
+  section { padding: 72px 0; }
+  h1, h2, h3 { line-height: 1.2; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+  .lead { color: var(--muted); max-width: 640px; margin-bottom: 36px; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(251,248,243,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; font-size: 1.25rem; }
+  .logo span { color: var(--brand); }
+  nav ul { display: flex; gap: 24px; list-style: none; align-items: center; }
+  nav a:hover { color: var(--brand); }
+
+  /* Buttons */
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 700; border: 2px solid transparent; transition: .2s; cursor: pointer; font-size: 1rem; font-family: inherit; }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-dark); transform: translateY(-2px); }
+  .btn-ghost { border-color: var(--ink); background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+  .btn-sm { padding: 9px 18px; font-size: .9rem; }
+
+  /* Hero */
+  .hero { padding: 88px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .badge { display: inline-block; background: #fff3dc; color: #8a5a00; padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 600; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin-bottom: 18px; }
+  .hero h1 em { font-style: normal; color: var(--brand); }
+  .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 28px; max-width: 520px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 32px; box-shadow: 0 20px 50px rgba(31,42,55,.08); }
+  .hero-card .big { font-size: 4rem; text-align: center; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; text-align: center; }
+  .stats b { display: block; font-size: 1.6rem; color: var(--brand); }
+  .stats small { color: var(--muted); }
+
+  /* Cards */
+  .grid { display: grid; gap: 22px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .card .icon { font-size: 2rem; margin-bottom: 10px; }
+  .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+  .card p { color: var(--muted); }
+
+  /* Journey steps */
+  .steps { counter-reset: step; display: grid; gap: 16px; }
+  .step { display: grid; grid-template-columns: 48px 1fr; gap: 18px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .step::before { counter-increment: step; content: counter(step); width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .step h3 { font-size: 1.05rem; margin-bottom: 2px; }
+  .step p { color: var(--muted); }
+
+  /* Video */
+  .video-wrap { position: relative; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 20px 50px rgba(31,42,55,.15); }
+  .video-wrap iframe, .video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Levels */
+  .levels { display: flex; flex-wrap: wrap; gap: 12px; }
+  .level { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px; min-width: 150px; }
+  .level b { color: var(--brand); font-size: 1.1rem; }
+  .level span { display: block; color: var(--muted); font-size: .9rem; }
+
+  /* Test CTA */
+  .test { background: var(--brand); color: #fff; border-radius: 28px; padding: 56px 40px; text-align: center; }
+  .test h2 { color: #fff; }
+  .test p { max-width: 560px; margin: 0 auto 28px; opacity: .92; }
+  .btn-accent { background: var(--accent); color: #1f2a37; }
+  .btn-accent:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .test small { display: block; margin-top: 14px; opacity: .8; }
+
+  /* Pricing */
+  .price { font-size: 2rem; font-weight: 800; margin: 8px 0; }
+  .price small { font-size: .95rem; font-weight: 500; color: var(--muted); }
+  .card ul { list-style: none; margin: 14px 0 22px; color: var(--muted); }
+  .card li::before { content: "✓ "; color: var(--brand); font-weight: 700; }
+  .card.featured { border: 2px solid var(--brand); position: relative; }
+  .card.featured::before { content: "Популярный"; position: absolute; top: -13px; left: 24px; background: var(--brand); color: #fff; font-size: .75rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+
+  /* Teacher */
+  .teacher { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: center; }
+  .avatar { width: 220px; height: 220px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--brand)); display: grid; place-items: center; font-size: 5rem; }
+
+  /* FAQ */
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  /* Contact / inquiry */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+  .contacts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; gap: 16px; }
+  label { font-weight: 600; font-size: .9rem; display: grid; gap: 6px; }
+  input, select, textarea { font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); border-color: transparent; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-msg { font-weight: 600; min-height: 1.4em; }
+  .form-msg.ok { color: #1a7f4b; }
+  .form-msg.err { color: #c0392b; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+
+  @media (max-width: 800px) {
+    .hero { padding: 56px 0 48px; }
+    section { padding: 52px 0; }
+    .hero-grid, .teacher, .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    nav ul li:not(:last-child) { display: none; }
+    .avatar { width: 150px; height: 150px; font-size: 3.5rem; }
+    .test { padding: 40px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">Prime <span>English</span></a>
+    <nav>
+      <ul>
+        <li><a href="#how">Как это работает</a></li>
+        <li><a href="#video">Видео</a></li>
+        <li><a href="#levels">Уровни</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#contact">Контакты</a></li>
+        <li><a class="btn btn-primary btn-sm" href="#test">Пройти тест</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">🎓 Первое занятие — бесплатно</span>
+        <h1>Говорите на английском <em>уверенно</em> вместе с Prime English</h1>
+        <p>Индивидуальные и групповые курсы для детей и взрослых. Живые преподаватели, умный помощник в обучении и программа под вашу цель: работа, учёба, IELTS или путешествия.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#test">Узнать свой уровень</a>
+          <a class="btn btn-ghost" href="#contact">Записаться на пробный урок</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="big">🇬🇧</div>
+        <div class="stats">
+          <div><b>10+</b><small>лет опыта</small></div>
+          <div><b>500+</b><small>учеников</small></div>
+          <div><b>A1–C1</b><small>все уровни</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <h2>Что вы получаете в Prime English</h2>
+      <p class="lead">Уроки с преподавателем и система обучения на основе ИИ: вы практикуете язык каждый день, а не только на занятиях.</p>
+      <div class="grid grid-3">
+        <div class="card"><div class="icon">🧪</div><h3>Умное определение уровня</h3><p>Пройдите онлайн-тест. ИИ оценит ваши ответы и за несколько минут подберёт подходящую группу.</p></div>
+        <div class="card"><div class="icon">💬</div><h3>Слова каждый день в Telegram</h3><p>Короткое упражнение приходит в Telegram в удобное для вас время. Пять минут в день формируют привычку.</p></div>
+        <div class="card"><div class="icon">✍️</div><h3>Домашние задания проверяет ИИ</h3><p>Отправьте задание и сразу получите разбор ошибок на вашем родном языке.</p></div>
+        <div class="card"><div class="icon">📈</div><h3>Отчёты о прогрессе</h3><p>Раз в две недели вы и ваши родители получаете понятный отчёт: сильные стороны, ошибки и следующие шаги.</p></div>
+        <div class="card"><div class="icon">🏆</div><h3>Сертификат по окончании</h3><p>После завершения курса вы получите именной сертификат и готовый текст для публикации в LinkedIn.</p></div>
+        <div class="card"><div class="icon">🎯</div><h3>Онлайн и офлайн</h3><p>Занимайтесь в Zoom из любой точки мира или приходите в наш центр. Групповой и индивидуальный форматы.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <h2>Как это работает</h2>
+      <p class="lead">От первого теста до сертификата: пять простых шагов.</p>
+      <div class="steps">
+        <div class="step"><div><h3>Пройдите тест на уровень</h3><p>Короткий онлайн-тест по грамматике и лексике. Займёт около 15 минут.</p></div></div>
+        <div class="step"><div><h3>Попадите в свою группу</h3><p>Ваши ответы оцениваются, и вы попадаете в группу, которая подходит вашему уровню.</p></div></div>
+        <div class="step"><div><h3>Учитесь каждый день</h3><p>Уроки с преподавателем, слова в Telegram и домашние задания с мгновенной обратной связью.</p></div></div>
+        <div class="step"><div><h3>Следите за прогрессом</h3><p>Отчёт о результатах раз в две недели для вас и ваших родителей.</p></div></div>
+        <div class="step"><div><h3>Получите сертификат</h3><p>Завершите курс, получите сертификат и поделитесь успехом в LinkedIn.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST CTA -->
+  <section id="test">
+    <div class="container">
+      <div class="test">
+        <h2>Бесплатный тест на уровень английского</h2>
+        <p>Ответьте на вопросы по грамматике и лексике, и мы подскажем, с какого уровня начать и какая группа вам подходит.</p>
+        <a class="btn btn-accent" id="testLink"
+           href="https://ai2.mnu.kz/form/1f93cd79-0b0d-4258-bd55-5c70d409e233"
+           target="_blank" rel="noopener">Пройти тест →</a>
+        <small>Откроется в новой вкладке · Бесплатно · около 15 минут</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video">
+    <div class="container">
+      <h2>Посмотрите, как проходят наши уроки</h2>
+      <p class="lead">Короткое видео о формате обучения в Prime English.</p>
+
+      <!-- Замените VIDEO_ID на код из ссылки youtube.com/watch?v=VIDEO_ID -->
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID"
+                title="Видео об уроках Prime English"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+
+      <!-- ИЛИ свой файл: удалите блок выше и раскомментируйте этот
+      <div class="video-wrap">
+        <video controls preload="metadata" poster="poster.jpg">
+          <source src="video.mp4" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+      -->
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="levels">
+    <div class="container">
+      <h2>Уровни обучения</h2>
+      <p class="lead">Не знаете, с чего начать? Тест на уровень подскажет.</p>
+      <div class="levels">
+        <div class="level"><b>A1</b><span>Начальный</span></div>
+        <div class="level"><b>A2</b><span>Элементарный</span></div>
+        <div class="level"><b>B1</b><span>Средний</span></div>
+        <div class="level"><b>B2</b><span>Выше среднего</span></div>
+        <div class="level"><b>C1</b><span>Продвинутый</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section id="prices">
+    <div class="container">
+      <h2>Стоимость</h2>
+      <p class="lead">Пробное занятие бесплатно. Цены примерные: замените их на актуальные для вашего центра.</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Групповые занятия</h3>
+          <div class="price">8 000 ₸ <small>/ занятие</small></div>
+          <ul><li>До 6 учеников в группе</li><li>2 занятия в неделю</li><li>Учебные материалы</li><li>Бот со словами в Telegram</li></ul>
+          <a class="btn btn-ghost btn-sm" href="#contact">Оставить заявку</a>
+        </div>
+        <div class="card featured">
+          <h3>Индивидуальные занятия</h3>
+          <div class="price">12 000 ₸ <small>/ занятие</small></div>
+          <ul><li>Персональная программа</li><li>Гибкий график</li><li>Проверка ДЗ с помощью ИИ</li><li>Отчёты о прогрессе</li></ul>
+          <a class="btn btn-primary btn-sm" href="#contact">Оставить заявку</a>
+        </div>
+        <div class="card">
+          <h3>Для детей (7–14 лет)</h3>
+          <div class="price">7 000 ₸ <small>/ занятие</small></div>
+          <ul><li>Обучение через игру</li><li>Группы по возрасту</li><li>Отчёты для родителей</li><li>Сертификат</li></ul>
+          <a class="btn btn-ghost btn-sm" href="#contact">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHER -->
+  <section id="teacher">
+    <div class="container teacher">
+      <div class="avatar">👩‍🏫</div>
+      <div>
+        <h2>Наши преподаватели</h2>
+        <p class="lead" style="margin-bottom:0">Наши сертифицированные преподаватели (IELTS, CELTA, TOEFL) сочетают многолетний опыт работы в классе с современными инструментами. Замените этот текст рассказом о вашей команде и её квалификации.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2>Частые вопросы</h2>
+      <br>
+      <details><summary>Как проходит тест на уровень?</summary><p>Вы открываете онлайн-форму с тестом, отвечаете на вопросы и оставляете контакты. Ответы оцениваются, и мы подбираем вам подходящую группу.</p></details>
+      <details><summary>Как работают слова в Telegram?</summary><p>Вы выбираете удобное время, и каждый день наш Telegram-бот присылает вам короткое упражнение на лексику.</p></details>
+      <details><summary>На каком языке дают обратную связь по домашним заданиям?</summary><p>На вашем родном языке, чтобы вы всегда понимали свои ошибки и знали, как их исправить.</p></details>
+      <details><summary>Могут ли родители следить за прогрессом?</summary><p>Да. Раз в две недели отчёт о прогрессе отправляется ученику и одному из родителей.</p></details>
+      <details><summary>Можно ли заниматься онлайн?</summary><p>Да. Занятия проходят в Zoom или Google Meet. Нужны только интернет и наушники.</p></details>
+    </div>
+  </section>
+
+  <!-- CONTACT / INQUIRY -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div>
+        <h2>Запишитесь на пробный урок</h2>
+        <p class="lead">Оставьте свои данные, и мы свяжемся с вами в течение одного рабочего дня. Или напишите нам напрямую:</p>
+        <div class="contacts">
+          <a class="btn btn-primary" href="https://wa.me/77000000000" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="https://t.me/your_username" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn-ghost" href="mailto:hello@primeenglish.example">Email</a>
+        </div>
+      </div>
+
+      <form id="inquiryForm" novalidate>
+        <div class="form-row">
+          <label>Имя
+            <input type="text" name="name" required autocomplete="name" placeholder="Ваше имя">
+          </label>
+          <label>Email
+            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Телефон / Telegram
+            <input type="text" name="contact" placeholder="+7 ... или @username">
+          </label>
+          <label>Меня интересует
+            <select name="course">
+              <option>Групповые занятия</option>
+              <option>Индивидуальные занятия</option>
+              <option>Детский курс</option>
+              <option>Подготовка к IELTS</option>
+            </select>
+          </label>
+        </div>
+        <label>Сообщение
+          <textarea name="message" rows="4" placeholder="Расскажите о своей цели и текущем уровне"></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        <div class="form-msg" id="formMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© <span id="year"></span> Prime English. Все права защищены.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Вставьте сюда URL вашего Webhook в n8n (или Formspree / Google Apps Script).
+  // Если оставить пустым, форма откроет почтовое приложение посетителя.
+  const FORM_ENDPOINT = "";
+  const FALLBACK_EMAIL = "hello@primeenglish.example";
+
+  const form = document.getElementById('inquiryForm');
+  const msg = document.getElementById('formMsg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.className = 'form-msg';
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email)) {
+      msg.textContent = 'Пожалуйста, укажите имя и корректный email.';
+      msg.classList.add('err');
+      return;
+    }
+
+    if (!FORM_ENDPOINT) {
+      const body = Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n');
+      location.href = 'mailto:' + FALLBACK_EMAIL +
+        '?subject=' + encodeURIComponent('Заявка с сайта Prime English') +
+        '&body=' + encodeURIComponent(body);
+      return;
+    }
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('bad response');
+      form.reset();
+      msg.textContent = 'Спасибо! Мы скоро свяжемся с вами.';
+      msg.classList.add('ok');
+    } catch (err) {
+      msg.textContent = 'Что-то пошло не так. Напишите нам в WhatsApp или Telegram.';
+      msg.classList.add('err');
+    }
+  });
+</script>
+</body>
+</html>
